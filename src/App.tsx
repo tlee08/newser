@@ -24,6 +24,7 @@ type FetchState = "loading" | "ready" | "error";
 
 export default function App() {
   const [fetchState, setFetchState] = useState<FetchState>("loading");
+  const [generatedAt, setGeneratedAt] = useState<string | null>(null);
   const activeTopic = useQuizStore((s) => s.activeTopic);
   const setActiveTopic = useQuizStore((s) => s.setActiveTopic);
   const setQuizzes = useQuizStore((s) => s.setQuizzes);
@@ -32,9 +33,10 @@ export default function App() {
   useEffect(() => {
     fetch("/quizzes.json")
       .then((r) => r.json())
-      .then((data: { quizzes: Record<string, QuizQuestion[]> }) => {
+      .then((data: { generatedAt?: string; quizzes: Record<string, QuizQuestion[]> }) => {
         if (data.quizzes) {
           setQuizzes(data.quizzes);
+          setGeneratedAt(data.generatedAt ?? null);
           setFetchState("ready");
         } else {
           setFetchState("error");
@@ -83,6 +85,16 @@ export default function App() {
                 Newser
               </Text>
             </Group>
+            {generatedAt && (
+              <Text className="dateline" component="p">
+                {new Date(generatedAt).toLocaleDateString("en-AU", {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </Text>
+            )}
             <Title className="hero-title">Daily Briefing Brawl</Title>
             <Text className="hero-copy">
               Five headlines enter. One reader leaves mildly informed and

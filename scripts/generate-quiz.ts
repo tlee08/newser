@@ -62,7 +62,12 @@ async function writeQuizJson(allQuestions: QuizQuestionOutput[]) {
     }
   }
 
-  await writeFile(QUIZ_JSON, JSON.stringify({ quizzes: grouped }), "utf-8");
+  const generatedAt = new Date().toISOString();
+  await writeFile(
+    QUIZ_JSON,
+    JSON.stringify({ generatedAt, quizzes: grouped }),
+    "utf-8",
+  );
   console.log(
     `Wrote quizzes.json (${Object.values(grouped).reduce((s, qs) => s + qs.length, 0)} questions)`,
   );

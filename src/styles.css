@@ -44,6 +44,29 @@ body {
   font-size: 0.9rem !important;
 }
 
+/* Newspaper masthead dateline: small caps between hairlines. */
+.dateline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(31, 27, 24, 0.55);
+}
+
+.dateline::before,
+.dateline::after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
 .hero-title {
   font-size: 3.5rem;
   line-height: 0.9;
